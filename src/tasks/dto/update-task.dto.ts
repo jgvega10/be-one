@@ -6,8 +6,27 @@
 //   - Re-use the same validators but add @IsOptional() to each field
 // ─────────────────────────────────────────────────────────────────────────────
 
-// TODO: import validators from 'class-validator'
+import { IsEnum, IsOptional, IsString, MaxLength, MinLength } from "class-validator";
+
+export enum TaskStatus {
+  PENDING = 'pending',
+  IN_PROGRESS = 'in-progress',
+  DONE = 'done',
+}
 
 export class UpdateTaskDto {
-  // TODO: implement the DTO (copy fields from CreateTaskDto and make them optional)
+  @IsString()
+  @MinLength(3)
+  @MaxLength(100)
+  @IsOptional()
+  title?: string;
+
+  @IsString()
+  @MaxLength(300)
+  @IsOptional()
+  description?: string;
+
+  @IsOptional()
+  @IsEnum(TaskStatus)
+  status?: TaskStatus;
 }

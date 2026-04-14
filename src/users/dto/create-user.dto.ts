@@ -15,4 +15,31 @@
 //   3. Add a decorator to each property
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { IsEmail, IsEnum, IsInt, IsOptional, IsString, Max, MaxLength, Min, MinLength } from "class-validator";
+
+export enum UserRole {
+  STUDENT = 'student',
+  TEACHER = 'teacher',
+  ADMIN = 'admin',
+}
+
 // TODO: your code here
+export class CreateUserDto{
+
+    @IsString()
+    @MinLength(2)
+    @MaxLength(50)
+    name:string;
+
+    @IsEmail()
+    email:string;
+
+    @IsInt()
+    @Min(1)
+    @Max(120)
+    age: number;
+
+    @IsOptional()
+    @IsEnum(UserRole)
+    role?:UserRole;
+}

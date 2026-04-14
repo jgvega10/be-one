@@ -10,13 +10,29 @@
 // Import what you need from 'class-validator' and add the decorators below.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { IsEnum, IsOptional, IsString, MaxLength, MinLength } from "class-validator";
+
+export enum TaskStatus {
+  PENDING = 'pending',
+  IN_PROGRESS = 'in-progress',
+  DONE = 'done',
+}
+
 export class CreateTaskDto {
   // TODO: add validator decorators
+  @IsString()
+  @MinLength(3)
+  @MaxLength(100)
   title: string;
 
   // TODO: add validator decorators
+  @IsString()
+  @MaxLength(300)
+  @IsOptional()
   description?: string;
 
   // TODO: add validator decorators
-  status?: 'pending' | 'in-progress' | 'done';
+  @IsOptional()
+  @IsEnum(TaskStatus)
+  status?: TaskStatus;
 }
